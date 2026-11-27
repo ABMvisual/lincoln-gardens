@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lincoln Gardens artefacts in 3D: approval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14171c; --muted: #5b6370; --line: #dde1e6; --paper: #ffffff; --bg: #f3f4f1;
+    --blue: #005baa; --blue-soft: #e5eef8; --olive: #848a4a; --leaf: #67844c; --gum: #39674b; --leaf-soft: #eaf0e4;
+    --amber: #b5651d; --amber-soft: #fbf0e3; --red: #a33a2a; --red-soft: #f8e7e4; --edit: #fff6cc;
+    --display: "Quicksand", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.2; }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 18px; }
+  .top-title { font: 700 17px var(--display); flex: none; }
+  .prog { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .track { flex: 1; height: 10px; border-radius: 6px; background: #e8ebe4; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--leaf); transition: width .35s; }
+  .prog-txt { font-weight: 700; font-size: 15px; white-space: nowrap; color: var(--gum); }
+  .btn-send-top { flex: none; border: 0; border-radius: 12px; padding: 10px 16px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 260px 1fr; gap: 32px; }
+  nav { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow: auto; padding: 24px 0 40px; }
+  nav h4 { font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+  nav a { display: flex; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.3; }
+  nav a:hover { background: #e9ece6; }
+  nav .dot { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #c3c8cf; display: grid; place-items: center; font-size: 10px; color: #fff; }
+  nav .dot.ok { background: var(--leaf); border-color: var(--leaf); }
+  nav .dot.chg { background: var(--amber); border-color: var(--amber); }
+  nav .dot.out { background: var(--red); border-color: var(--red); }
+  main { padding: 28px 0 80px; min-width: 0; }
+  .hero { background: var(--paper); border-radius: 22px; padding: 30px 32px; border: 1px solid var(--line); margin-bottom: 26px; }
+  .kicker { color: var(--olive); font: 700 14px var(--display); letter-spacing: .03em; margin: 0 0 6px; }
+  .hero h1 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 10px; }
+  .bar { display: flex; gap: 6px; margin: 0 0 18px; max-width: 240px; }
+  .bar i { flex: 1; height: 5px; border-radius: 3px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 6px; }
+  .step { background: var(--bg); border-radius: 16px; padding: 14px 16px; }
+  .step b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 15px var(--display); margin-bottom: 6px; }
+  .step p { margin: 0; font-size: 15.5px; }
+  .namebox { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+  .namebox label { font-weight: 700; }
+  input[type=text], textarea { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; width: 100%; }
+  input[type=text]:focus, textarea:focus { outline: none; border-color: var(--blue); }
+  .namebox input { max-width: 320px; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .links a { border: 2px solid var(--blue); color: var(--blue); border-radius: 12px; padding: 8px 14px; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .links a:hover { background: var(--blue-soft); }
+  .group-h { font: 700 14px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--olive); margin: 34px 0 12px; }
+  .card { background: var(--paper); border: 2px solid var(--line); border-radius: 22px; padding: 24px 28px; margin-bottom: 18px; transition: border-color .25s; }
+  .card.ok { border-color: var(--leaf); }
+  .card.chg { border-color: var(--amber); }
+  .card.out { border-color: var(--red); }
+  .card-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .card-h h2 { margin: 0; font-size: 25px; flex: 1; min-width: 200px; }
+  .num { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--gum); color: #fff; display: grid; place-items: center; font: 700 16px var(--display); }
+  .pill { font-size: 13px; font-weight: 700; border-radius: 99px; padding: 3px 11px; background: var(--bg); color: var(--muted); }
+  .pill.Built { background: var(--leaf-soft); color: var(--gum); }
+  .pill.Draft { background: var(--blue-soft); color: var(--blue); }
+  .edit-tg { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 6px 12px; font-size: 14.5px; font-weight: 700; color: var(--muted); }
+  .edit-tg[aria-pressed=true] { border-color: #e0c34a; background: var(--edit); color: var(--ink); }
+  .edit-tip { display: none; margin: 10px 0 0; font-size: 14.5px; color: var(--muted); background: var(--edit); border-radius: 10px; padding: 8px 12px; }
+  .card.editing .edit-tip { display: block; }
+  h3 { font-size: 17px; margin: 20px 0 6px; color: var(--gum); }
+  .blk { border-radius: 8px; padding: 2px 6px; margin: 0 -6px 6px; transition: background .2s; }
+  .card.editing .blk { background: #fafaf6; outline: 1px dashed #d6d0a8; cursor: text; }
+  .card.editing .blk:focus { outline: 2px solid #e0c34a; background: #fff; }
+  .blk.changed { background: var(--edit) !important; }
+  .blk-wrap { position: relative; }
+  .undo { display: none; border: 0; background: none; color: var(--blue); font-size: 13px; font-weight: 700; padding: 0 0 6px; }
+  .blk-wrap.changed .undo { display: inline-block; }
+  ul.tags, ol.qs { margin: 0; padding-left: 0; list-style: none; }
+  ul.tags li, ol.qs li { display: flex; gap: 10px; margin-bottom: 8px; }
+  .tn { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--leaf); color: #fff; display: grid; place-items: center; font: 700 13px var(--display); margin-top: 2px; }
+  .qn { flex: none; font: 700 14px var(--display); color: var(--muted); width: 26px; padding-top: 2px; }
+  .ch { display: block; font-size: 15.5px; color: var(--muted); }
+  .ch b { color: var(--gum); }
+  .did { background: var(--leaf-soft); border-radius: 14px; padding: 12px 16px; margin-top: 16px; }
+  .did strong { color: var(--gum); }
+  .src { font-size: 14px; color: var(--muted); margin-top: 10px; font-style: italic; }
+  .checks { margin-top: 20px; background: var(--blue-soft); border-radius: 16px; padding: 16px 18px; }
+  .checks > p.h { margin: 0 0 6px; font: 700 15px var(--display); color: var(--blue); }
+  .chk { padding: 10px 0; border-top: 1px solid #cfdcec; }
+  .chk:first-of-type { border-top: 0; }
+  .chk p { margin: 0 0 8px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { border: 2px solid #b9c9dc; background: #fff; border-radius: 99px; padding: 6px 15px; font-size: 15.5px; }
+  .opt[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+  .chk input[type=text], .chk textarea { margin-top: 8px; }
+  .verdict { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .verdict > p { margin: 0 0 10px; font-weight: 700; }
+  .vbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .vb { border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 11px 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+  .vb svg { width: 18px; height: 18px; }
+  .vb.ok[aria-pressed=true] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .vb.chg[aria-pressed=true] { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .vb.out[aria-pressed=true] { background: var(--red); border-color: var(--red); color: #fff; }
+  .note { display: none; margin-top: 12px; }
+  .card.chg .note, .card.out .note, .card.hasnote .note { display: block; }
+  .note-hint { font-size: 14.5px; color: var(--muted); margin: 0 0 6px; }
+  textarea { min-height: 84px; resize: vertical; }
+  .empty-fields { display: grid; gap: 12px; margin-top: 14px; }
+  .empty-fields label { font-weight: 700; font-size: 15.5px; display: block; margin-bottom: 4px; }
+  .swatches { display: grid; gap: 8px; margin-top: 12px; }
+  .sw { display: flex; align-items: center; gap: 14px; }
+  .sw i { flex: none; width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); }
+  .sw b { display: block; }
+  .sw span { font-size: 15px; color: var(--muted); }
+  table.rows { border-collapse: collapse; width: 100%; margin-top: 10px; }
+  table.rows td { padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; font-size: 16px; }
+  table.rows td:first-child { font-weight: 700; color: var(--gum); width: 190px; }
+  .send { background: var(--paper); border: 2px solid var(--blue); border-radius: 22px; padding: 28px 30px; margin-top: 34px; }
+  .send h2 { margin: 0 0 8px; font-size: 28px; }
+  .summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
+  .summary span { background: var(--bg); border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
+  .left { color: var(--amber); font-weight: 700; margin: 0 0 14px; }
+  .left a { color: var(--amber); }
+  .big { border: 0; border-radius: 16px; padding: 16px 26px; background: var(--blue); color: #fff; font: 700 19px var(--display); display: inline-flex; gap: 10px; align-items: center; }
+  .big svg { width: 22px; height: 22px; }
+  .small-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .sm { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
+  .sent-msg { display: none; margin-top: 16px; background: var(--leaf-soft); border-radius: 14px; padding: 14px 18px; }
+  .sent-msg.on { display: block; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+  pre { white-space: pre-wrap; background: var(--bg); border-radius: 12px; padding: 14px; font: 14px/1.5 var(--body); max-height: 420px; overflow: auto; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 12px; font-weight: 700; opacity: 0; transition: .25s; pointer-events: none; z-index: 50; }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .steps { grid-template-columns: 1fr; }
+    .top-title { display: none; }
+    .card, .hero, .send { padding: 20px 18px; }
+    table.rows td:first-child { width: 120px; }
+  }
+  @media print { .top, nav, .verdict, .send .big, .small-row, .edit-tg { display: none !important; } .wrap { display: block; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="top-title">Artefacts in 3D: approval</div>
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><div class="prog-txt" id="progTxt">0 of 0 done</div></div>
+  <button class="btn-send-top" type="button" onclick="document.getElementById('send').scrollIntoView()">Finish and send</button>
+</div></header>
+
+<div class="wrap">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main>
+    <section class="hero">
+      <p class="kicker">Lincoln Gardens Primary School collection</p>
+      <h1>Artefacts in 3D: content and colours for approval</h1>
+      <div class="bar"><i style="background:var(--blue)"></i><i style="background:var(--olive)"></i><i style="background:var(--leaf)"></i><i style="background:var(--gum)"></i></div>
+      <p>Hi Sandra. This page has everything students will see and hear in the 3D artefact experience: the colours, and the words for every object. All of the words come from the school's booklets. Go through it at your own pace. Your answers are kept on this computer as you go, so you can close it and come back.</p>
+      <div class="steps">
+        <div class="step"><b>1</b><p>Answer the <strong>Questions for you</strong> just below. Then read each object, and press <strong>Looks good</strong>, <strong>Needs changes</strong>, or <strong>Leave it out</strong>.</p></div>
+        <div class="step"><b>2</b><p>To fix wording, press <strong>Edit the words</strong> and type straight into the text. Answer any blue questions.</p></div>
+        <div class="step"><b>3</b><p>At the end, press <strong>Send my answers</strong>. Your email opens with everything filled in, ready to send.</p></div>
+      </div>
+      <div class="namebox"><label for="who">Your name</label><input type="text" id="who" placeholder="Sandra Spencer" autocomplete="name"></div>
+      <div class="links">
+        <a href="../" target="_blank" rel="noopener">Try the experience</a>
+        <a href="../voices/" target="_blank" rel="noopener">Listen to the voices</a>
+      </div>
+      <p style="font-size:15px;color:var(--muted);margin:14px 0 0">Capture is complete for all 25 objects and the cultural area. The models are built in batches, so only the stone axe, piti, and grinding stones are ready to try. Treat those as drafts.</p>
+    </section>
+    <div id="sections"></div>
+
+    <section class="send" id="send">
+      <h2>Send your answers</h2>
+      <p style="margin:0">Your answers go straight to Michael at ABM visual. Nothing is sent until you press the button.</p>
+      <div class="summary" id="summary"></div>
+      <p class="left" id="left"></p>
+      <button class="big" type="button" id="btnSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send my answers</button>
+      <div class="sent-msg" id="sentMsg"></div>
+      <div class="small-row">
+        <button class="sm" type="button" id="btnCopy">Copy my answers</button>
+        <button class="sm" type="button" id="btnDown">Download my answers</button>
+        <button class="sm" type="button" onclick="print()">Print this page</button>
+      </div>
+      <details><summary>See exactly what will be sent</summary><pre id="preview"></pre></details>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+const TO = 'michael@abmvisual.com';
+const KEY = 'lg-approval-v1';
+const $ = id => document.getElementById(id);
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const st = id => (S[id] = S[id] || { edits: {}, picks: {}, texts: {} });
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
+const ICON = {
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  chg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/></svg>'
+};
+
+// which sections need a verdict, and which questions inside them
+const needsVerdict = s => s.kind !== 'info' && s.kind !== 'final' && !s.empty;
+function isDone(s) {
+  const a = S[s.id] || {};
+  if (s.kind === 'info') return !!a.seen;
+  if (s.empty) return true;
+  if (s.kind === 'final') return (s.checks || []).every(c => (a.picks || {})[c.id]);
+  return !!a.verdict && (s.checks || []).every(c => (a.picks || {})[c.id] || (c.text && !c.opts && (a.texts || {})[c.id]));
+}
+
+// editable text blocks: the original is kept, so only real changes are sent
+function blk(s, key, text, tag) {
+  const w = mk('div', 'blk-wrap'), e = mk(tag || 'p', 'blk');
+  const a = st(s.id); e.textContent = a.edits[key] != null ? a.edits[key] : text;
+  e.dataset.key = key; e.spellcheck = true;
+  if (a.edits[key] != null) { e.classList.add('changed'); w.classList.add('changed'); }
+  e.addEventListener('input', () => {
+    const v = e.innerText.replace(/ /g, ' ').trim();
+    if (v !== text) { a.edits[key] = v; e.classList.add('changed'); w.classList.add('changed'); }
+    else { delete a.edits[key]; e.classList.remove('changed'); w.classList.remove('changed'); }
+    save(); refresh();
+  });
+  e.addEventListener('paste', ev => { ev.preventDefault(); document.execCommand('insertText', false, (ev.clipboardData || window.clipboardData).getData('text')); });
+  const u = mk('button', 'undo', 'Undo my change'); u.type = 'button';
+  u.onclick = () => { e.textContent = text; delete a.edits[key]; e.classList.remove('changed'); w.classList.remove('changed'); save(); refresh(); };
+  w.append(e, u); return w;
+}
+
+function optRow(s, c) {
+  const a = st(s.id), row = mk('div', 'opts');
+  (c.opts || []).forEach(o => {
+    const b = mk('button', 'opt', o); b.type = 'button'; b.setAttribute('aria-pressed', a.picks[c.id] === o);
+    b.onclick = () => { a.picks[c.id] = a.picks[c.id] === o ? undefined : o; if (!a.picks[c.id]) delete a.picks[c.id];
+      row.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', a.picks[c.id] === x.textContent)); save(); refresh(); };
+    row.append(b);
+  });
+  return row;
+}
+function textIn(s, key, ph, multi) {
+  const a = st(s.id), e = mk(multi ? 'textarea' : 'input'); if (!multi) e.type = 'text';
+  e.placeholder = ph || ''; e.value = a.texts[key] || '';
+  e.addEventListener('input', () => { if (e.value.trim()) a.texts[key] = e.value; else delete a.texts[key]; save(); refresh(); });
+  return e;
+}
+function checksBox(s, title) {
+  const box = mk('div', 'checks'); box.append(mk('p', 'h', title || 'Please confirm'));
+  s.checks.forEach((c, i) => {
+    const d = mk('div', 'chk'); d.append(mk('p', null, (s.kind === 'final' ? (i + 1) + '. ' : '') + c.q));
+    if (c.opts) d.append(optRow(s, c));
+    if (c.link) { const l = mk('a', null, 'Listen to the four voices'); l.href = '../voices/'; l.target = '_blank'; l.rel = 'noopener'; l.style.cssText = 'display:inline-block;margin-top:8px;font-weight:700;color:var(--blue)'; d.append(l); }
+    if (c.other) d.append(textIn(s, c.id + '_other', 'Something else? Type it here (optional)'));
+    if (c.text) d.append(textIn(s, c.id, c.ph || 'Type here', !c.opts));
+    box.append(d);
+  });
+  return box;
+}
+function verdict(s, card) {
+  const a = st(s.id), v = mk('div', 'verdict');
+  v.append(mk('p', null, s.kind === 'colours' ? 'Are these colours right?' : 'How does this object look?'));
+  const row = mk('div', 'vbtns');
+  const opts = s.kind === 'colours' ? [['ok', 'Approve'], ['chg', 'Change something']] : [['ok', 'Looks good'], ['chg', 'Needs changes'], ['out', 'Leave it out']];
+  opts.forEach(([k, label]) => {
+    const b = mk('button', 'vb ' + k); b.type = 'button'; b.innerHTML = ICON[k]; b.append(label);
+    b.setAttribute('aria-pressed', a.verdict === k);
+    b.onclick = () => {
+      const was = a.verdict; a.verdict = was === k ? undefined : k; if (!a.verdict) delete a.verdict;
+      row.querySelectorAll('.vb').forEach(x => x.setAttribute('aria-pressed', x.classList.contains(a.verdict || '-')));
+      card.classList.remove('ok', 'chg', 'out'); if (a.verdict) card.classList.add(a.verdict);
+      save(); refresh();
+      if (a.verdict === 'ok' && isDone(s)) nextCard(s);
+      if (a.verdict === 'chg' || a.verdict === 'out') setTimeout(() => card.querySelector('.note textarea').focus(), 50);
+    };
+    row.append(b);
+  });
+  v.append(row);
+  const n = mk('div', 'note');
+  n.append(mk('p', 'note-hint', s.kind === 'colours' ? 'What would you like changed?' : 'What needs changing? You can also press Edit the words above and fix it in place.'));
+  const ta = mk('textarea'); ta.value = a.note || ''; ta.placeholder = 'Type here';
+  ta.addEventListener('input', () => { a.note = ta.value; if (!ta.value.trim()) delete a.note; card.classList.toggle('hasnote', !!a.note); save(); refresh(); });
+  n.append(ta); v.append(n);
+  if (a.verdict) card.classList.add(a.verdict); if (a.note) card.classList.add('hasnote');
+  return v;
+}
+function nextCard(s) {
+  const i = SECTIONS.indexOf(s), nx = SECTIONS.slice(i + 1).find(x => !isDone(x));
+  setTimeout(() => (nx ? $('c-' + nx.id) : $('send')).scrollIntoView({ block: 'start' }), 280);
+}
+
+function render() {
+  const root = $('sections'), nav = $('nav'); let group = '';
+  SECTIONS.forEach(s => {
+    if (s.group !== group) { group = s.group; root.append(mk('h2', 'group-h', group)); nav.append(mk('h4', null, group)); }
+    const a = st(s.id), card = mk('section', 'card'); card.id = 'c-' + s.id;
+    const h = mk('div', 'card-h');
+    if (s.n) h.append(mk('span', 'num', s.n));
+    h.append(mk('h2', null, s.title));
+    if (s.status) h.append(mk('span', 'pill ' + s.status.split(' ')[0], s.status));
+    const editable = s.story || s.tags || s.qs;
+    if (editable) {
+      const t = mk('button', 'edit-tg', 'Edit the words'); t.type = 'button'; t.setAttribute('aria-pressed', 'false');
+      t.onclick = () => { const on = !card.classList.contains('editing'); card.classList.toggle('editing', on); t.setAttribute('aria-pressed', on); t.textContent = on ? 'Done editing' : 'Edit the words';
+        card.querySelectorAll('.blk').forEach(b => b.contentEditable = on ? 'true' : 'false'); if (on) card.querySelector('.blk').focus(); };
+      h.append(t);
+    }
+    card.append(h);
+    if (editable) card.append(mk('p', 'edit-tip', 'Click any text below and type your changes. Changed text turns yellow, and only your changes are sent.'));
+
+    if (s.kind === 'colours') {
+      card.append(blk(s, 'Colours intro', s.intro));
+      const sw = mk('div', 'swatches');
+      s.swatches.forEach(([n, c, use]) => { const r = mk('div', 'sw'), i = mk('i'); i.style.background = c; const t = mk('div'); t.append(mk('b', null, n)); t.append(mk('span', null, use)); r.append(i, t); sw.append(r); });
+      card.append(sw, mk('p', 'src', s.extra)); if (s.checks) card.append(checksBox(s, 'One question')); card.append(verdict(s, card));
+    } else if (s.kind === 'info') {
+      card.append(mk('p', null, 'Every object has its own page, written for Reception to Year 6, with the same five parts.'));
+      const tb = mk('table', 'rows'); s.rows.forEach(([k, v]) => { const tr = mk('tr'); tr.append(mk('td', null, k), mk('td', null, v)); tb.append(tr); }); card.append(tb);
+      card.append(mk('p', null, s.extra));
+      const v = mk('div', 'verdict'), b = mk('button', 'vb ok'); b.type = 'button'; b.innerHTML = ICON.ok; b.append('Got it');
+      b.setAttribute('aria-pressed', !!a.seen); if (a.seen) card.classList.add('ok');
+      b.onclick = () => { a.seen = !a.seen; b.setAttribute('aria-pressed', a.seen); card.classList.toggle('ok', a.seen); save(); refresh(); if (a.seen) nextCard(s); };
+      const n = mk('p', 'note-hint', 'Anything you would change about how the pages work? (optional)'); n.style.marginTop = '14px';
+      const ta = textIn(s, 'comment', 'Type here', true);
+      v.append(b, n, ta); card.append(v);
+    } else if (s.kind === 'final') {
+      card.append(mk('p', null, 'Everything we need to ask is here in one place. Tap an answer for each. You can also answer these straight in the email when you send.'), checksBox(s, 'Tap an answer for each'));
+    } else if (s.empty) {
+      card.append(mk('p', null, 'None of the school booklets cover this object, so it has no words yet. Only information from the school\'s booklets is used in the experience.'));
+      const q = mk('a', null, 'Answer question 8 in Questions for you'); q.href = '#c-questions'; q.style.cssText = 'font-weight:700;color:var(--blue)'; card.append(q);
+    } else {
+      card.append(mk('h3', null, 'Story'));
+      s.story.forEach((p, i) => card.append(blk(s, 'Story, paragraph ' + (i + 1), p)));
+      if (s.tags) {
+        card.append(mk('h3', null, 'What can you find?'));
+        const ul = mk('ul', 'tags');
+        s.tags.forEach(([n, t], i) => { const li = mk('li'); li.append(mk('span', 'tn', i + 1)); const d = mk('div'); d.style.flex = '1';
+          d.append(blk(s, 'Spot ' + (i + 1) + ' name', n, 'strong'), blk(s, 'Spot ' + (i + 1) + ' words', t)); li.append(d); ul.append(li); });
+        card.append(ul);
+      }
+      card.append(mk('h3', null, s.qs.length > 1 ? 'Have a guess (right answers in green)' : 'Have a guess (right answer in green)'));
+      const ol = mk('ol', 'qs');
+      s.qs.forEach(([q, ch, r], i) => { const li = mk('li'); li.append(mk('span', 'qn', 'Q' + (i + 1))); const d = mk('div'); d.style.flex = '1';
+        d.append(blk(s, 'Question ' + (i + 1), q, 'strong'));
+        ch.forEach((c, j) => { const w = blk(s, 'Question ' + (i + 1) + ' answer ' + (j + 1) + (j === r ? ' (the right answer)' : ''), c, j === r ? 'b' : 'span'); w.querySelector('.blk').classList.add('ch'); d.append(w); });
+        li.append(d); ol.append(li); });
+      card.append(ol);
+      const did = mk('div', 'did'); did.append(mk('strong', null, (s.didLabel || 'Did you know?'))); did.append(blk(s, 'Did you know', s.did)); card.append(did);
+      card.append(mk('p', 'src', 'Source: ' + s.source));
+      if (s.checks) card.append(checksBox(s));
+      card.append(verdict(s, card));
+    }
+    root.append(card);
+    const l = mk('a'); l.href = '#c-' + s.id; l.dataset.id = s.id; const d = mk('span', 'dot'); l.append(d, mk('span', null, (s.n ? s.n + '. ' : '') + s.title)); nav.append(l);
+  });
+  $('who').value = S._who || ''; $('who').addEventListener('input', e => { S._who = e.target.value; save(); refresh(); });
+}
+
+// answers, written so Michael can act on them line by line
+function answers() {
+  const who = (S._who || '').trim() || 'Sandra';
+  const out = [`Artefacts in 3D: approval from ${who}`, `Sent ${new Date().toLocaleString('en-AU', { dateStyle: 'long', timeStyle: 'short' })}`, ''];
+  const ok = [], todo = [], notyet = [];
+  const qa = S.questions || {};
+  out.push('QUESTIONS (type an answer after any that are blank)', '');
+  QUESTIONS.checks.forEach((c, i) => {
+    const p = (qa.picks || {})[c.id], o = (qa.texts || {})[c.id + '_other'], t = (qa.texts || {})[c.id];
+    const ans = [p, o && 'Other: ' + o.trim(), t && t.trim()].filter(Boolean).join('. ');
+    out.push(`${i + 1}. ${c.q}` + (c.opts ? `\n   (${c.opts.join(' / ')})` : ''), `   Answer: ${ans || ''}`, '');
+  });
+  SECTIONS.forEach(s => {
+    if (s.kind === 'final' || s.empty) return;
+    const a = S[s.id] || {}, lines = [];
+    const label = (s.n ? s.n + '. ' : '') + s.title;
+    if (s.kind === 'info') { if (a.texts && a.texts.comment) lines.push('Comment: ' + a.texts.comment.trim()); }
+    if (s.empty) {
+      if ((a.texts || {}).which) lines.push('Booklet or sheet: ' + a.texts.which.trim());
+    }
+    (s.checks || []).forEach(c => {
+      const p = (a.picks || {})[c.id], o = (a.texts || {})[c.id + '_other'], t = (a.texts || {})[c.id];
+      if (p || o || t) lines.push(`${c.q}\n   Answer: ${[p, o && 'Other: ' + o.trim(), t && t.trim()].filter(Boolean).join('. ')}`);
+    });
+    Object.entries(a.edits || {}).forEach(([k, v]) => lines.push(`Change ${k} to:\n   "${v}"`));
+    if (a.note) lines.push('Note: ' + a.note.trim());
+    if (needsVerdict(s)) {
+      const V = { ok: s.kind === 'colours' ? 'Approved' : 'Looks good', chg: 'Needs changes', out: 'LEAVE THIS OBJECT OUT' }[a.verdict] || 'Not answered yet';
+      if (a.verdict === 'ok' && !lines.length) { ok.push(label); return; }
+      if (!a.verdict && !lines.length) { notyet.push(label); return; }
+      todo.push(`${label}: ${V}`, ...lines.map(l => ' - ' + l), '');
+    } else if (lines.length) todo.push(label, ...lines.map(l => ' - ' + l), '');
+    else if (!isDone(s) && s.kind !== 'info') notyet.push(label);
+  });
+  if (todo.length) out.push('CHANGES AND ANSWERS', '', ...todo);
+  if (ok.length) out.push('APPROVED AS IS', ...ok.map(x => ' - ' + x), '');
+  if (notyet.length) out.push('NOT LOOKED AT YET', ...notyet.map(x => ' - ' + x));
+  return out.join('\n').trim();
+}
+
+function refresh() {
+  const COUNTED = SECTIONS.filter(x => !x.empty), done = COUNTED.filter(isDone).length, n = COUNTED.length;
+  $('fill').style.width = (100 * done / n) + '%'; $('progTxt').textContent = `${done} of ${n} done`;
+  document.querySelectorAll('nav a').forEach(l => {
+    const s = SECTIONS.find(x => x.id === l.dataset.id), a = S[s.id] || {}, d = l.querySelector('.dot');
+    if (s.empty) { d.style.visibility = 'hidden'; return; }
+    d.className = 'dot' + (isDone(s) ? ' ' + (a.verdict === 'chg' ? 'chg' : a.verdict === 'out' ? 'out' : 'ok') : ''); d.textContent = isDone(s) ? '✓' : '';
+  });
+  const cnt = k => SECTIONS.filter(s => (S[s.id] || {}).verdict === k).length;
+  const edits = SECTIONS.reduce((t, s) => t + Object.keys((S[s.id] || {}).edits || {}).length, 0);
+  $('summary').textContent = '';
+  [['Looks good', cnt('ok')], ['Needs changes', cnt('chg')], ['Leave out', cnt('out')], ['Wording changes', edits]].forEach(([l, v]) => $('summary').append(mk('span', null, `${l}: ${v}`)));
+  const left = SECTIONS.filter(s => !s.empty && !isDone(s));
+  const L = $('left'); L.textContent = '';
+  if (left.length) { L.append(`${left.length} still to look at. You can send now and do the rest later, or `); const a = mk('a', null, 'go to the next one'); a.href = '#c-' + left[0].id; L.append(a, '.'); }
+  else L.textContent = 'All done. Thank you!';
+  $('preview').textContent = answers();
+}
+
+function copy(t) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(() => true, () => fallback(t));
+  return Promise.resolve(fallback(t));
+  function fallback(x) { const ta = mk('textarea'); ta.value = x; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; }
+}
+$('btnSend').onclick = async () => {
+  const body = answers(), who = (S._who || '').trim() || 'Sandra';
+  const subject = `Artefacts in 3D: approval from ${who}`;
+  let url = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const m = $('sentMsg'); m.textContent = '';
+  if (url.length > 1900) {
+    const copied = await copy(body);
+    url = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hi Michael,\n\nMy answers are below.\n\n')}`;
+    m.append(mk('strong', null, 'Your email is opening. '), copied ? 'Your answers are copied, so click into the email and paste them (Ctrl+V, or Cmd+V on a Mac), then press Send.' : 'Press Copy my answers below, paste them into the email, then press Send.');
+  } else m.append(mk('strong', null, 'Your email is opening '), 'with your answers filled in. Just press Send.');
+  m.append(mk('br'), `If no email opens, press Copy my answers and paste them into an email to ${TO}.`);
+  const link = mk('a', null, 'Open the email again'); link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'font-weight:700;color:var(--blue)';
+  m.append(mk('br'), link);
+  m.classList.add('on');
+  const go = mk('a'); go.href = url; go.target = '_blank'; go.rel = 'noopener'; document.body.append(go); go.click(); go.remove();
+};
+$('btnCopy').onclick = async () => toast((await copy(answers())) ? 'Answers copied' : 'Could not copy. Use Download instead.');
+// saving a file goes through the page host; the button only shows when that is available
+$('btnDown').hidden = true; let dl = null;
+if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; if (d) $('btnDown').hidden = false; }).catch(() => {});
+else { $('btnDown').hidden = false; dl = { save: ({ filename, data }) => { const b = new Blob([data], { type: 'text/plain' }), a = mk('a'); a.href = URL.createObjectURL(b); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return Promise.resolve(); } }; }
+$('btnDown').onclick = async () => { if (!dl) return; try { await dl.save({ filename: 'Artefacts in 3D approval.txt', data: answers() }); } catch (e) { toast('The file was not saved'); } };
+
+render(); refresh();
+</script>
+</body>
+</html>

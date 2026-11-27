@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a voice: Lincoln Gardens artefacts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0b0d; --panel: #121418; --card: #1a1d23; --line: #2b3038; --white: #ffffff; --muted: #aab1bd;
+    --blue: #005baa; --navy: #112469; --olive: #848a4a; --leaf: #67844c; --gum: #39674b;
+    --display: "Quicksand", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--black); color: var(--white); font: 18px/1.55 var(--body); }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
+  .kicker { color: var(--olive); font: 700 15px var(--display); letter-spacing: .02em; margin: 0 0 6px; }
+  h1 { font: 700 clamp(30px, 6vw, 42px)/1.15 var(--display); margin: 0 0 14px; }
+  .bar { display: flex; gap: 6px; margin: 0 0 24px; }
+  .bar i { flex: 1; height: 5px; border-radius: 3px; }
+  p.lead { color: var(--muted); margin: 0 0 30px; }
+  .voices { display: grid; gap: 16px; }
+  .voice { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 18px 20px; border-top: 6px solid var(--c); }
+  .voice h2 { font: 700 24px var(--display); margin: 0 0 12px; display: flex; align-items: center; gap: 12px; }
+  .voice h2 b { width: 40px; height: 40px; border-radius: 50%; background: var(--c); border: 2px solid var(--white); display: grid; place-items: center; font-size: 19px; }
+  audio { width: 100%; height: 48px; }
+  .note { margin-top: 30px; padding: 18px 20px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  .note strong { color: var(--white); }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Lincoln Gardens Primary School collection</p>
+  <h1>Choose a voice for the stories</h1>
+  <div class="bar"><i style="background:var(--blue)"></i><i style="background:var(--olive)"></i><i style="background:var(--leaf)"></i><i style="background:var(--gum)"></i></div>
+  <p class="lead">Each voice reads a story from the 3D artefact players. Have a listen to all four, then let Michael know which voice you would like the students to hear. The chosen voice will read the "Listen to the story" part for every object.</p>
+  <div class="voices">
+    <section class="voice" style="--c:var(--blue)"><h2><b>A</b>Voice A</h2><audio controls preload="metadata" src="voice_A.mp3"></audio></section>
+    <section class="voice" style="--c:var(--olive)"><h2><b>B</b>Voice B</h2><audio controls preload="metadata" src="voice_B.mp3"></audio></section>
+    <section class="voice" style="--c:var(--leaf)"><h2><b>C</b>Voice C</h2><audio controls preload="metadata" src="voice_C.mp3"></audio></section>
+    <section class="voice" style="--c:var(--gum)"><h2><b>D</b>Voice D</h2><audio controls preload="metadata" src="voice_D.mp3"></audio></section>
+  </div>
+  <p class="note"><strong>Tip:</strong> listen with the same speakers or headphones the students will use in class.</p>
+</main>
+<script>
+  // only one voice plays at a time
+  document.querySelectorAll('audio').forEach(a => a.addEventListener('play', () => document.querySelectorAll('audio').forEach(b => { if (b !== a) b.pause(); })));
+</script>
+</body>
+</html>
