@@ -53,9 +53,18 @@
   input[type=text], textarea { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; width: 100%; }
   input[type=text]:focus, textarea:focus { outline: none; border-color: var(--blue); }
   .namebox input { max-width: 320px; }
-  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .links a { border: 2px solid var(--blue); color: var(--blue); border-radius: 12px; padding: 8px 14px; text-decoration: none; font-weight: 700; font-size: 15px; }
-  .links a:hover { background: var(--blue-soft); }
+  .links { display: grid; gap: 12px; margin-top: 18px; }
+  .links a { display: block; text-align: center; color: #fff; border-radius: 14px; padding: 16px 20px; text-decoration: none; font: 700 20px var(--display); }
+  .links a.lk1 { background: var(--blue); } .links a.lk2 { background: var(--gum); }
+  .links a:hover { filter: brightness(1.1); }
+  .sendnote { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--edit); font-size: 16px; }
+  .vrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .vrow:first-of-type { border-top: 0; }
+  .vrow .vname { font: 700 21px var(--display); min-width: 90px; }
+  .vplay, .vsel { border: 0; border-radius: 12px; padding: 12px 20px; font-weight: 700; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; }
+  .vplay { background: var(--blue); color: #fff; } .vplay svg { width: 18px; height: 18px; }
+  .vsel { background: #fff; border: 2px solid var(--line); color: var(--ink); }
+  .vsel[aria-pressed=true] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
   .group-h { font: 700 14px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--olive); margin: 34px 0 12px; }
   .card { background: var(--paper); border: 2px solid var(--line); border-radius: 22px; padding: 24px 28px; margin-bottom: 18px; transition: border-color .25s; }
   .card.ok { border-color: var(--leaf); }
@@ -125,8 +134,9 @@
   .summary span { background: var(--bg); border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
   .left { color: var(--amber); font-weight: 700; margin: 0 0 14px; }
   .left a { color: var(--amber); }
-  .big { border: 0; border-radius: 16px; padding: 16px 26px; background: var(--blue); color: #fff; font: 700 19px var(--display); display: inline-flex; gap: 10px; align-items: center; }
-  .big svg { width: 22px; height: 22px; }
+  .big { border: 0; border-radius: 22px; padding: 34px 26px; background: var(--blue); color: #fff; font: 700 clamp(28px, 5vw, 40px) var(--display); display: flex; width: 100%; justify-content: center; gap: 16px; align-items: center; box-shadow: 0 8px 0 #003e74; }
+  .big:active { transform: translateY(4px); box-shadow: 0 4px 0 #003e74; }
+  .big svg { width: 40px; height: 40px; }
   .small-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .sm { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
   .sent-msg { display: none; margin-top: 16px; background: var(--leaf-soft); border-radius: 14px; padding: 14px 18px; }
@@ -161,24 +171,25 @@
       <p class="kicker">Lincoln Gardens Primary School collection</p>
       <h1>Artefacts in 3D: content and colours for approval</h1>
       <div class="bar"><i style="background:var(--blue)"></i><i style="background:var(--olive)"></i><i style="background:var(--leaf)"></i><i style="background:var(--gum)"></i></div>
-      <p>Hi Sandra. This page has everything students will see and hear in the 3D artefact experience: the colours, and the words for every object. All of the words come from the school's booklets. Go through it at your own pace. Your answers are kept on this computer as you go, so you can close it and come back.</p>
+      <p>Hi Sandra. This page has everything students will see and hear in the 3D artefact experience: the colours, and the words for every object. All of the words come from the school's booklets. Go through it at your own pace. Your answers are kept on the computer you are on as you go, so you can close it and come back.</p>
       <div class="steps">
-        <div class="step"><b>1</b><p>Answer the <strong>Questions for you</strong> just below. Then read each object, and press <strong>Looks good</strong>, <strong>Needs changes</strong>, or <strong>Leave it out</strong>.</p></div>
-        <div class="step"><b>2</b><p>To fix wording, press <strong>Edit the words</strong> and type straight into the text. Answer any blue questions.</p></div>
-        <div class="step"><b>3</b><p>At the end, press <strong>Send my answers</strong>. Your email opens with everything filled in, ready to send.</p></div>
+        <div class="step"><b>1</b><p><strong>Choose a voice.</strong> Play the four voices just below, and select the one you like.</p></div>
+        <div class="step"><b>2</b><p><strong>Answer the questions.</strong> Tap an answer for each one.</p></div>
+        <div class="step"><b>3</b><p><strong>Check the words.</strong> For each object, press Looks good, Needs changes, or Leave it out. To change wording, press Edit the words and type straight into the text.</p></div>
       </div>
+      <p class="sendnote">When you have finished, press the big <strong>Send my answers</strong> button at the bottom of this page. Nothing reaches Michael until you press it.</p>
       <div class="namebox"><label for="who">Your name</label><input type="text" id="who" placeholder="Sandra Spencer" autocomplete="name"></div>
       <div class="links">
-        <a href="../" target="_blank" rel="noopener">Try the experience</a>
-        <a href="../voices/" target="_blank" rel="noopener">Listen to the voices</a>
+        <a class="lk1" href="../" target="_blank" rel="noopener">Try the experience</a>
+        <a class="lk2" href="../voices/" target="_blank" rel="noopener">Listen to the voices</a>
       </div>
       <p style="font-size:15px;color:var(--muted);margin:14px 0 0">Capture is complete for all 25 objects and the cultural area. The models are built in batches, so only the stone axe, piti, and grinding stones are ready to try. Treat those as drafts.</p>
     </section>
     <div id="sections"></div>
 
     <section class="send" id="send">
-      <h2>Send your answers</h2>
-      <p style="margin:0">Your answers go straight to Michael at ABM visual. Nothing is sent until you press the button.</p>
+      <h2>Last step: send your answers to Michael</h2>
+      <p style="margin:0">Press the big button below. Your email opens with everything filled in, then press Send in your email. Nothing reaches Michael until you do.</p>
       <div class="summary" id="summary"></div>
       <p class="left" id="left"></p>
       <button class="big" type="button" id="btnSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send my answers</button>
@@ -205,6 +216,7 @@ try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S =
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const st = id => (S[id] = S[id] || { edits: {}, picks: {}, texts: {} });
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
+const allAudio = [];
 const ICON = {
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
   chg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
@@ -212,10 +224,11 @@ const ICON = {
 };
 
 // which sections need a verdict, and which questions inside them
-const needsVerdict = s => s.kind !== 'info' && s.kind !== 'final' && !s.empty;
+const needsVerdict = s => s.kind !== 'info' && s.kind !== 'final' && s.kind !== 'voice' && !s.empty;
 function isDone(s) {
   const a = S[s.id] || {};
   if (s.kind === 'info') return !!a.seen;
+  if (s.kind === 'voice') return !!(a.picks || {}).voice;
   if (s.empty) return true;
   if (s.kind === 'final') return (s.checks || []).every(c => (a.picks || {})[c.id]);
   return !!a.verdict && (s.checks || []).every(c => (a.picks || {})[c.id] || (c.text && !c.opts && (a.texts || {})[c.id]));
@@ -318,7 +331,20 @@ function render() {
     card.append(h);
     if (editable) card.append(mk('p', 'edit-tip', 'Click any text below and type your changes. Changed text turns yellow, and only your changes are sent.'));
 
-    if (s.kind === 'colours') {
+    if (s.kind === 'voice') {
+      card.append(mk('p', null, 'Each voice reads the same story. Press Play to listen, then Select the voice you would like the students to hear.'));
+      s.voices.forEach(L => {
+        const r = mk('div', 'vrow'), au = new Audio(); au.preload = 'none'; au.src = 'voice_' + L + '.mp3';
+        const pl = mk('button', 'vplay'); pl.type = 'button'; const setPl = on => { pl.innerHTML = on ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>Play'; }; setPl(false);
+        pl.onclick = () => { if (au.paused) { allAudio.forEach(x => { if (x !== au) x.pause(); }); au.play(); } else au.pause(); };
+        au.addEventListener('play', () => setPl(true)); au.addEventListener('pause', () => setPl(false)); au.addEventListener('ended', () => setPl(false)); allAudio.push(au);
+        const sl = mk('button', 'vsel', 'Select'); sl.type = 'button'; sl.dataset.v = 'Voice ' + L;
+        const mark = () => r.parentNode && r.parentNode.querySelectorAll('.vsel').forEach(b => { const on = a.picks.voice === b.dataset.v; b.setAttribute('aria-pressed', on); b.textContent = on ? '\u2713 Selected' : 'Select'; });
+        sl.onclick = () => { a.picks.voice = a.picks.voice === sl.dataset.v ? undefined : sl.dataset.v; if (!a.picks.voice) delete a.picks.voice; card.classList.toggle('ok', !!a.picks.voice); save(); mark(); refresh(); if (a.picks.voice) nextCard(s); };
+        r.append(mk('span', 'vname', 'Voice ' + L), pl, sl); card.append(r); setTimeout(mark, 0);
+      });
+      if (a.picks.voice) card.classList.add('ok');
+    } else if (s.kind === 'colours') {
       card.append(blk(s, 'Colours intro', s.intro));
       const sw = mk('div', 'swatches');
       s.swatches.forEach(([n, c, use]) => { const r = mk('div', 'sw'), i = mk('i'); i.style.background = c; const t = mk('div'); t.append(mk('b', null, n)); t.append(mk('span', null, use)); r.append(i, t); sw.append(r); });
@@ -337,7 +363,7 @@ function render() {
       card.append(mk('p', null, 'Everything we need to ask is here in one place. Tap an answer for each. You can also answer these straight in the email when you send.'), checksBox(s, 'Tap an answer for each'));
     } else if (s.empty) {
       card.append(mk('p', null, 'None of the school booklets cover this object, so it has no words yet. Only information from the school\'s booklets is used in the experience.'));
-      const q = mk('a', null, 'Answer question 8 in Questions for you'); q.href = '#c-questions'; q.style.cssText = 'font-weight:700;color:var(--blue)'; card.append(q);
+      const q = mk('a', null, 'Answer the booklet question in Questions for you'); q.href = '#c-questions'; q.style.cssText = 'font-weight:700;color:var(--blue)'; card.append(q);
     } else {
       card.append(mk('h3', null, 'Story'));
       s.story.forEach((p, i) => card.append(blk(s, 'Story, paragraph ' + (i + 1), p)));
@@ -372,6 +398,7 @@ function answers() {
   const out = [`Artefacts in 3D: approval from ${who}`, `Sent ${new Date().toLocaleString('en-AU', { dateStyle: 'long', timeStyle: 'short' })}`, ''];
   const ok = [], todo = [], notyet = [];
   const qa = S.questions || {};
+  out.push('VOICE: ' + (((S.voice || {}).picks || {}).voice || '(type your choice: Voice A, B, C, or D)'), '');
   out.push('QUESTIONS (type an answer after any that are blank)', '');
   QUESTIONS.checks.forEach((c, i) => {
     const p = (qa.picks || {})[c.id], o = (qa.texts || {})[c.id + '_other'], t = (qa.texts || {})[c.id];
@@ -379,7 +406,7 @@ function answers() {
     out.push(`${i + 1}. ${c.q}` + (c.opts ? `\n   (${c.opts.join(' / ')})` : ''), `   Answer: ${ans || ''}`, '');
   });
   SECTIONS.forEach(s => {
-    if (s.kind === 'final' || s.empty) return;
+    if (s.kind === 'final' || s.kind === 'voice' || s.empty) return;
     const a = S[s.id] || {}, lines = [];
     const label = (s.n ? s.n + '. ' : '') + s.title;
     if (s.kind === 'info') { if (a.texts && a.texts.comment) lines.push('Comment: ' + a.texts.comment.trim()); }

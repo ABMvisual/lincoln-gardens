@@ -185,7 +185,7 @@
 
     <div class="card" style="--accent:var(--olive)">
       <h2>Did you know?</h2>
-      <p>Grindstones were also used to grind ochre for painting, and to sharpen and smooth tools.</p>
+      <p>Acacia seeds were ground with a stone and made into a paste to make damper, and damper was a special treat. Grindstones were also used for cracking animal bone for the extraction of marrow, and for pulverising cartilage and small animals such as lizards. They were also used for grinding up pigments such as ochres, to prepare resin, and to sharpen and smooth wooden and stone tools.</p>
     </div>
 
     <p class="source">Information from the school's Stone Tools, Fishing and Fire booklet and artefact notes.</p>
@@ -209,8 +209,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const CFG = {"base": {"centre": [-0.0011316463351249695, 0.04671343183144927, 0.0005209892988204956]}, "hand": {"scale": 0.11068, "centre": [0.0, 0.49006292135618423, 0.0], "minY": 3.0217788662412204e-05, "restY": 0.06629274338483811}, "rel": 0.28};
 const STORY = [
   "This is a grinding stone. It comes in two pieces. The big flat stone underneath is called a millstone. A smaller stone is held in the hand and rubbed against it to grind things up.",
-  "What do you think people ground up on a stone like this? Seeds were ground into flour to make bread.",
-  "Grindstones were also used to grind ochre for painting, to prepare resin, and to sharpen and smooth wooden and stone tools."
+  "What do you think people ground up on a stone like this? Seeds were ground into flour to make bread. Acacia seeds were ground with a stone and made into a paste to make damper, and damper was a special treat.",
+  "Grindstones were also used for cracking animal bone for the extraction of marrow, and for pulverising cartilage and small animals such as lizards. They were also used for grinding up pigments such as ochres, to prepare resin, and to sharpen and smooth wooden and stone tools."
 ];
 const NAMES = { base: 'Millstone', hand: 'Hand stone' };
 
@@ -229,11 +229,11 @@ $('btnListen').onclick = () => {
 };
 // questions, one at a time
 const QZ = [
-  { q: 'What do you think people ground up on a stone like this?', yes: 'Yes! Seeds were ground into flour to make bread.',
+  { q: 'What do you think people ground up on a stone like this?', yes: 'Yes! Seeds were ground into flour, and acacia seeds into a paste for damper.',
     c: [['Seeds, to make flour for bread.', 1], ['Plastic, to make toys.'], ['Ice, to make a cold drink.']] },
   { q: 'Which stone do you hold in your hand?', yes: 'Yes! The hand stone is rubbed back and forth on the millstone.',
     c: [['The big millstone.'], ['The small hand stone.', 1], ['Neither, they both stay still.']] },
-  { q: 'What else were grindstones used for?', yes: 'Yes! Grindstones were also used to grind ochre for painting, and to sharpen and smooth tools.',
+  { q: 'What else were grindstones used for?', yes: 'Yes! Grindstones were also used for grinding up pigments such as ochres, to prepare resin, and to sharpen and smooth wooden and stone tools.',
     c: [['Grinding ochre for painting.', 1], ['Washing clothes.'], ['Building houses.']] }
 ];
 let qi = 0; const firstTry = {};
