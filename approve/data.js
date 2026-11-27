@@ -3,7 +3,6 @@ const QUESTIONS = { id:'questions', group:'Questions for you', title:'Questions 
   {id:'bg',q:'The background changes with each object: light objects sit on dark, dark objects on light, whichever makes the object stand out most. Are you happy with that?',opts:['Yes','No, keep one background']},
   {id:'piti',q:'Object 14: is the dark wooden bowl a piti?',opts:['Yes','No','Not sure'],other:true},
   {id:'booklets',q:'No booklet covers the shield, carved seed pod, didgeridoo, seed-headed sticks, wooden pipe, or carved figure, so they have no words yet. Does the school have a booklet or information sheet for any of them?',opts:['Yes, I will send it','No, there isn\'t one'],text:true,ph:'Which objects, and which booklet or sheet (optional)'},
-  {id:'sensitive',q:'Is any object, or any detail about one, not suitable to show to all students, or to share outside the school?',opts:['No, all fine','Yes'],text:true,ph:'Which one, and why (optional)'}
 ] };
 const VOICES = { id:'voice', group:'Choose a voice', title:'Choose a voice', kind:'voice', voices:['A','B','C','D'] };
 const SECTIONS = [
