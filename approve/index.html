@@ -439,7 +439,7 @@ function refresh() {
   const cnt = k => SECTIONS.filter(s => (S[s.id] || {}).verdict === k).length;
   const edits = SECTIONS.reduce((t, s) => t + Object.keys((S[s.id] || {}).edits || {}).length, 0);
   $('summary').textContent = '';
-  [['Looks good', cnt('ok')], ['Needs changes', cnt('chg')], ['Leave out', cnt('out')], ['Wording changes', edits]].forEach(([l, v]) => $('summary').append(mk('span', null, `${l}: ${v}`)));
+  [['Looks good', cnt('ok')], ['Needs changes', cnt('chg')], ['Wording changes', edits]].forEach(([l, v]) => $('summary').append(mk('span', null, `${l}: ${v}`)));
   const left = SECTIONS.filter(s => !s.empty && s.kind !== 'info' && !isDone(s));
   const L = $('left'); L.textContent = '';
   if (left.length) { L.append(`${left.length} still to look at. You can send now and do the rest later, or `); const a = mk('a', null, 'go to the next one'); a.href = '#c-' + left[0].id; L.append(a, '.'); }
