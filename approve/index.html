@@ -183,7 +183,7 @@
         <a class="lk1" href="../" target="_blank" rel="noopener">Try the experience</a>
         <a class="lk2" href="../voices/" target="_blank" rel="noopener">Listen to the voices</a>
       </div>
-      <p style="font-size:15px;color:var(--muted);margin:14px 0 0">Capture is complete for all 25 objects and the cultural area. The models are built in batches, so only the stone axe, piti, and grinding stones are ready to try. Treat those as drafts.</p>
+      <p style="font-size:15px;color:var(--muted);margin:14px 0 0">Capture is complete for all 25 objects and the cultural area. The models are built in batches, so only the axe, kanyilpa, and grindstones are ready to try. Treat those as drafts.</p>
     </section>
     <div id="sections"></div>
 
@@ -350,7 +350,7 @@ function render() {
       s.swatches.forEach(([n, c, use]) => { const r = mk('div', 'sw'), i = mk('i'); i.style.background = c; const t = mk('div'); t.append(mk('b', null, n)); t.append(mk('span', null, use)); r.append(i, t); sw.append(r); });
       card.append(sw, mk('p', 'src', s.extra)); if (s.checks) card.append(checksBox(s, 'One question')); card.append(verdict(s, card));
     } else if (s.kind === 'info') {
-      card.append(mk('p', null, 'Every object has its own page, written for Reception to Year 6, with the same five parts.'));
+      card.append(mk('p', null, 'Every object has its own page with the same five parts.'));
       const tb = mk('table', 'rows'); s.rows.forEach(([k, v]) => { const tr = mk('tr'); tr.append(mk('td', null, k), mk('td', null, v)); tb.append(tr); }); card.append(tb);
       card.append(mk('p', null, s.extra));
       const v = mk('div', 'verdict'), b = mk('button', 'vb ok'); b.type = 'button'; b.innerHTML = ICON.ok; b.append('Got it');
