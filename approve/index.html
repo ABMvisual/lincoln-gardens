@@ -171,17 +171,14 @@
       <p class="kicker">Lincoln Gardens Primary School collection</p>
       <h1>Artefacts in 3D: content and colours for approval</h1>
       <div class="bar"><i style="background:var(--blue)"></i><i style="background:var(--olive)"></i><i style="background:var(--leaf)"></i><i style="background:var(--gum)"></i></div>
-      <p>Hi Sandra. This page has everything students will see and hear in the 3D artefact experience: the colours, and the words for every object. All of the words come from the school's booklets. Go through it at your own pace. Your answers are kept on the computer you are on as you go, so you can close it and come back.</p>
+      <p>Hi Sandra. This page has everything students will see and hear in the 3D artefact experience: the colours, and the words for every object. All of the words come from the school's booklets and artefact cards from behind the glass. Go through it at your own pace. Your answers are kept on the computer you are on as you go, so you can close it and come back.</p>
       <div class="steps">
         <div class="step"><b>1</b><p><strong>Choose a voice.</strong> Play the four voices just below, and select the one you like.</p></div>
         <div class="step"><b>2</b><p><strong>Answer the questions.</strong> Tap an answer for each one.</p></div>
-        <div class="step"><b>3</b><p><strong>Check the words.</strong> For each object, press Looks good, Needs changes, or Leave it out. To change wording, press Edit the words and type straight into the text.</p></div>
+        <div class="step"><b>3</b><p><strong>Check the words.</strong> For each object, press Looks good or Needs changes. To change wording, press Edit the words and type straight into the text.</p></div>
       </div>
-      <p class="sendnote">When you have finished, press the big <strong>Send my answers</strong> button at the bottom of this page. Nothing reaches Michael until you press it.</p>
-      <div class="namebox"><label for="who">Your name</label><input type="text" id="who" placeholder="Sandra Spencer" autocomplete="name"></div>
       <div class="links">
         <a class="lk1" href="../" target="_blank" rel="noopener">Try the experience</a>
-        <a class="lk2" href="../voices/" target="_blank" rel="noopener">Listen to the voices</a>
       </div>
       <p style="font-size:15px;color:var(--muted);margin:14px 0 0">Capture is complete for all 25 objects and the cultural area. The models are built in batches, so only the axe, kanyilpa, and grindstones are ready to try. Treat those as drafts.</p>
     </section>
@@ -227,7 +224,7 @@ const ICON = {
 const needsVerdict = s => s.kind !== 'info' && s.kind !== 'final' && s.kind !== 'voice' && !s.empty;
 function isDone(s) {
   const a = S[s.id] || {};
-  if (s.kind === 'info') return !!a.seen;
+  if (s.kind === 'info') return true;
   if (s.kind === 'voice') return !!(a.picks || {}).voice;
   if (s.empty) return true;
   if (s.kind === 'final') return (s.checks || []).every(c => (a.picks || {})[c.id]);
@@ -284,7 +281,7 @@ function verdict(s, card) {
   const a = st(s.id), v = mk('div', 'verdict');
   v.append(mk('p', null, s.kind === 'colours' ? 'Are these colours right?' : 'How does this object look?'));
   const row = mk('div', 'vbtns');
-  const opts = s.kind === 'colours' ? [['ok', 'Approve'], ['chg', 'Change something']] : [['ok', 'Looks good'], ['chg', 'Needs changes'], ['out', 'Leave it out']];
+  const opts = s.kind === 'colours' ? [['ok', 'Approve'], ['chg', 'Supply new colours']] : [['ok', 'Looks good'], ['chg', 'Needs changes']];
   opts.forEach(([k, label]) => {
     const b = mk('button', 'vb ' + k); b.type = 'button'; b.innerHTML = ICON[k]; b.append(label);
     b.setAttribute('aria-pressed', a.verdict === k);
@@ -300,7 +297,7 @@ function verdict(s, card) {
   });
   v.append(row);
   const n = mk('div', 'note');
-  n.append(mk('p', 'note-hint', s.kind === 'colours' ? 'What would you like changed?' : 'What needs changing? You can also press Edit the words above and fix it in place.'));
+  n.append(mk('p', 'note-hint', s.kind === 'colours' ? 'Which colours would you like instead?' : 'What needs changing? You can also press Edit the words above and fix it in place.'));
   const ta = mk('textarea'); ta.value = a.note || ''; ta.placeholder = 'Type here';
   ta.addEventListener('input', () => { a.note = ta.value; if (!ta.value.trim()) delete a.note; card.classList.toggle('hasnote', !!a.note); save(); refresh(); });
   n.append(ta); v.append(n);
@@ -350,17 +347,15 @@ function render() {
       s.swatches.forEach(([n, c, use]) => { const r = mk('div', 'sw'), i = mk('i'); i.style.background = c; const t = mk('div'); t.append(mk('b', null, n)); t.append(mk('span', null, use)); r.append(i, t); sw.append(r); });
       card.append(sw, mk('p', 'src', s.extra)); if (s.checks) card.append(checksBox(s, 'One question')); card.append(verdict(s, card));
     } else if (s.kind === 'info') {
-      card.append(mk('p', null, 'Every object has its own page with the same five parts.'));
+      card.append(mk('p', null, 'Every object has its own page with the same four parts.'));
       const tb = mk('table', 'rows'); s.rows.forEach(([k, v]) => { const tr = mk('tr'); tr.append(mk('td', null, k), mk('td', null, v)); tb.append(tr); }); card.append(tb);
       card.append(mk('p', null, s.extra));
-      const v = mk('div', 'verdict'), b = mk('button', 'vb ok'); b.type = 'button'; b.innerHTML = ICON.ok; b.append('Got it');
-      b.setAttribute('aria-pressed', !!a.seen); if (a.seen) card.classList.add('ok');
-      b.onclick = () => { a.seen = !a.seen; b.setAttribute('aria-pressed', a.seen); card.classList.toggle('ok', a.seen); save(); refresh(); if (a.seen) nextCard(s); };
+      const v = mk('div'), b = mk('span');
       const n = mk('p', 'note-hint', 'Anything you would change about how the pages work? (optional)'); n.style.marginTop = '14px';
       const ta = textIn(s, 'comment', 'Type here', true);
-      v.append(b, n, ta); card.append(v);
+      v.append(n, ta); card.append(v);
     } else if (s.kind === 'final') {
-      card.append(mk('p', null, 'Everything we need to ask is here in one place. Tap an answer for each. You can also answer these straight in the email when you send.'), checksBox(s, 'Tap an answer for each'));
+      card.append(checksBox(s, 'Tap an answer for each'));
     } else if (s.empty) {
       card.append(mk('p', null, 'None of the school booklets cover this object, so it has no words yet. Only information from the school\'s booklets is used in the experience.'));
       const q = mk('a', null, 'Answer the booklet question in Questions for you'); q.href = '#c-questions'; q.style.cssText = 'font-weight:700;color:var(--blue)'; card.append(q);
@@ -389,12 +384,12 @@ function render() {
     root.append(card);
     const l = mk('a'); l.href = '#c-' + s.id; l.dataset.id = s.id; const d = mk('span', 'dot'); l.append(d, mk('span', null, (s.n ? s.n + '. ' : '') + s.title)); nav.append(l);
   });
-  $('who').value = S._who || ''; $('who').addEventListener('input', e => { S._who = e.target.value; save(); refresh(); });
+  
 }
 
 // answers, written so Michael can act on them line by line
 function answers() {
-  const who = (S._who || '').trim() || 'Sandra';
+  const who = (S._who || '').trim() || 'Sandra Spencer';
   const out = [`Artefacts in 3D: approval from ${who}`, `Sent ${new Date().toLocaleString('en-AU', { dateStyle: 'long', timeStyle: 'short' })}`, ''];
   const ok = [], todo = [], notyet = [];
   const qa = S.questions || {};
@@ -434,18 +429,18 @@ function answers() {
 }
 
 function refresh() {
-  const COUNTED = SECTIONS.filter(x => !x.empty), done = COUNTED.filter(isDone).length, n = COUNTED.length;
+  const COUNTED = SECTIONS.filter(x => !x.empty && x.kind !== 'info'), done = COUNTED.filter(isDone).length, n = COUNTED.length;
   $('fill').style.width = (100 * done / n) + '%'; $('progTxt').textContent = `${done} of ${n} done`;
   document.querySelectorAll('nav a').forEach(l => {
     const s = SECTIONS.find(x => x.id === l.dataset.id), a = S[s.id] || {}, d = l.querySelector('.dot');
-    if (s.empty) { d.style.visibility = 'hidden'; return; }
+    if (s.empty || s.kind === 'info') { d.style.visibility = 'hidden'; return; }
     d.className = 'dot' + (isDone(s) ? ' ' + (a.verdict === 'chg' ? 'chg' : a.verdict === 'out' ? 'out' : 'ok') : ''); d.textContent = isDone(s) ? '✓' : '';
   });
   const cnt = k => SECTIONS.filter(s => (S[s.id] || {}).verdict === k).length;
   const edits = SECTIONS.reduce((t, s) => t + Object.keys((S[s.id] || {}).edits || {}).length, 0);
   $('summary').textContent = '';
   [['Looks good', cnt('ok')], ['Needs changes', cnt('chg')], ['Leave out', cnt('out')], ['Wording changes', edits]].forEach(([l, v]) => $('summary').append(mk('span', null, `${l}: ${v}`)));
-  const left = SECTIONS.filter(s => !s.empty && !isDone(s));
+  const left = SECTIONS.filter(s => !s.empty && s.kind !== 'info' && !isDone(s));
   const L = $('left'); L.textContent = '';
   if (left.length) { L.append(`${left.length} still to look at. You can send now and do the rest later, or `); const a = mk('a', null, 'go to the next one'); a.href = '#c-' + left[0].id; L.append(a, '.'); }
   else L.textContent = 'All done. Thank you!';
@@ -458,7 +453,7 @@ function copy(t) {
   function fallback(x) { const ta = mk('textarea'); ta.value = x; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; }
 }
 $('btnSend').onclick = async () => {
-  const body = answers(), who = (S._who || '').trim() || 'Sandra';
+  const body = answers(), who = (S._who || '').trim() || 'Sandra Spencer';
   const subject = `Artefacts in 3D: approval from ${who}`;
   let url = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const m = $('sentMsg'); m.textContent = '';
