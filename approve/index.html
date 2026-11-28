@@ -191,7 +191,7 @@
 
     <section class="send" id="send">
       <h2>Last step: send your answers to Michael</h2>
-      <p style="margin:0">Press the big button below, then choose your email. It opens with everything filled in, ready for you to press Send. Nothing reaches Michael until you do.</p>
+      <p style="margin:0">Press the big button below and your answers go straight to Michael. Nothing is sent until you press it.</p>
       <div class="summary" id="summary"></div>
       <p class="left" id="left"></p>
       <button class="big" type="button" id="btnSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send my answers</button>
@@ -465,7 +465,23 @@ function copy(t) {
 }
 // Sending: a mailto link alone fails when there is no email app set up (common with web email such as
 // school Outlook or Gmail). So the answers are copied first, then three clear ways to send are offered.
+// Sending goes straight to Michael through FormSubmit (formsubmit.co), so it works with no email app.
+// If that fails (offline, blocked by a school network), the email options below are offered instead.
+async function sendDirect(subject, body, who) {
+  const r = await fetch('https://formsubmit.co/ajax/' + TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ _subject: subject, _template: 'box', _captcha: 'false', name: who, message: body }) });
+  const j = await r.json().catch(() => ({}));
+  return r.ok && String(j.success) === 'true';
+}
 $('btnSend').onclick = async () => {
+  const b = $('btnSend'), m0 = $('sentMsg'); b.disabled = true; const lbl = b.lastChild.textContent; b.lastChild.textContent = 'Sending\u2026';
+  const who0 = (S._who || '').trim() || 'Sandra Spencer', subject0 = `Artefacts in 3D: approval from ${who0}`;
+  let ok = false; try { ok = await sendDirect(subject0, answers(), who0); } catch (e) { ok = false; }
+  b.disabled = false; b.lastChild.textContent = lbl;
+  if (ok) { m0.textContent = ''; m0.append(mk('p', 'sm-h', 'Sent! Michael has your answers.'), mk('p', null, 'Thank you. You can close this page. If you change anything later, just press Send my answers again.')); m0.classList.add('on'); m0.scrollIntoView({ block: 'nearest' }); return; }
+  await sendByEmail();
+};
+async function sendByEmail() {
   const body = answers(), who = (S._who || '').trim() || 'Sandra Spencer';
   const subject = `Artefacts in 3D: approval from ${who}`;
   const copied = await copy(body);
@@ -487,8 +503,9 @@ $('btnSend').onclick = async () => {
   m.append(row);
   m.append(mk('p', null, copied ? 'If the email opens without your answers in it, click into it and paste (Ctrl+V, or Cmd+V on a Mac), then press Send.' : 'If the email opens without your answers in it, press Copy my answers below, paste them into the email, then press Send.'));
   m.append(mk('p', null, `It goes to ${TO}.`));
+  m.prepend(mk('p', null, 'The page could not send your answers directly, so please send them by email instead.'));
   m.classList.add('on'); m.scrollIntoView({ block: 'nearest' });
-};
+}
 $('btnCopy').onclick = async () => toast((await copy(answers())) ? 'Answers copied' : 'Could not copy. Use Download instead.');
 // saving a file goes through the page host; the button only shows when that is available
 $('btnDown').hidden = true; let dl = null;
