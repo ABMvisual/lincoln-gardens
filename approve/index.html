@@ -141,6 +141,11 @@
   .sm { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
   .sent-msg { display: none; margin-top: 16px; background: var(--leaf-soft); border-radius: 14px; padding: 14px 18px; }
   .sent-msg.on { display: block; }
+  .sent-msg .sm-h { font: 700 19px var(--display); margin: 0 0 12px; }
+  .sendways { display: grid; gap: 10px; margin-bottom: 12px; }
+  .sendway { display: block; text-align: center; padding: 18px; border-radius: 14px; background: var(--gum); color: #fff; font: 700 20px var(--display); text-decoration: none; }
+  .sendway:first-child { background: var(--blue); }
+  .sent-msg p { margin: 0 0 6px; }
   details { margin-top: 16px; }
   summary { cursor: pointer; font-weight: 700; color: var(--blue); }
   pre { white-space: pre-wrap; background: var(--bg); border-radius: 12px; padding: 14px; font: 14px/1.5 var(--body); max-height: 420px; overflow: auto; }
@@ -186,7 +191,7 @@
 
     <section class="send" id="send">
       <h2>Last step: send your answers to Michael</h2>
-      <p style="margin:0">Press the big button below. Your email opens with everything filled in, then press Send in your email. Nothing reaches Michael until you do.</p>
+      <p style="margin:0">Press the big button below, then choose your email. It opens with everything filled in, ready for you to press Send. Nothing reaches Michael until you do.</p>
       <div class="summary" id="summary"></div>
       <p class="left" id="left"></p>
       <button class="big" type="button" id="btnSend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send my answers</button>
@@ -458,21 +463,31 @@ function copy(t) {
   return Promise.resolve(fallback(t));
   function fallback(x) { const ta = mk('textarea'); ta.value = x; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; }
 }
+// Sending: a mailto link alone fails when there is no email app set up (common with web email such as
+// school Outlook or Gmail). So the answers are copied first, then three clear ways to send are offered.
 $('btnSend').onclick = async () => {
   const body = answers(), who = (S._who || '').trim() || 'Sandra Spencer';
   const subject = `Artefacts in 3D: approval from ${who}`;
-  let url = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const copied = await copy(body);
+  const short = 'Hi Michael,\n\nMy answers are pasted below.\n\n';
+  const fit = (u, max) => u.length <= max;
+  const enc = encodeURIComponent;
+  let outlook = `https://outlook.office.com/mail/deeplink/compose?to=${enc(TO)}&subject=${enc(subject)}&body=${enc(body)}`;
+  if (!fit(outlook, 7000)) outlook = `https://outlook.office.com/mail/deeplink/compose?to=${enc(TO)}&subject=${enc(subject)}&body=${enc(short)}`;
+  let gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TO)}&su=${enc(subject)}&body=${enc(body)}`;
+  if (!fit(gmail, 7000)) gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TO)}&su=${enc(subject)}&body=${enc(short)}`;
+  let app = `mailto:${TO}?subject=${enc(subject)}&body=${enc(body)}`;
+  if (!fit(app, 1900)) app = `mailto:${TO}?subject=${enc(subject)}&body=${enc(short)}`;
   const m = $('sentMsg'); m.textContent = '';
-  if (url.length > 1900) {
-    const copied = await copy(body);
-    url = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Hi Michael,\n\nMy answers are below.\n\n')}`;
-    m.append(mk('strong', null, 'Your email is opening. '), copied ? 'Your answers are copied, so click into the email and paste them (Ctrl+V, or Cmd+V on a Mac), then press Send.' : 'Press Copy my answers below, paste them into the email, then press Send.');
-  } else m.append(mk('strong', null, 'Your email is opening '), 'with your answers filled in. Just press Send.');
-  m.append(mk('br'), `If no email opens, press Copy my answers and paste them into an email to ${TO}.`);
-  const link = mk('a', null, 'Open the email again'); link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'font-weight:700;color:var(--blue)';
-  m.append(mk('br'), link);
-  m.classList.add('on');
-  const go = mk('a'); go.href = url; go.target = '_blank'; go.rel = 'noopener'; document.body.append(go); go.click(); go.remove();
+  m.append(mk('p', 'sm-h', copied ? 'Your answers are copied. Now choose how you send email:' : 'Choose how you send email:'));
+  const row = mk('div', 'sendways');
+  [['School email (Outlook)', outlook, true], ['Gmail', gmail, true], ['Email app on this computer', app, false]].forEach(([label, href, tab]) => {
+    const a = mk('a', 'sendway', label); a.href = href; if (tab) { a.target = '_blank'; a.rel = 'noopener'; } row.append(a);
+  });
+  m.append(row);
+  m.append(mk('p', null, copied ? 'If the email opens without your answers in it, click into it and paste (Ctrl+V, or Cmd+V on a Mac), then press Send.' : 'If the email opens without your answers in it, press Copy my answers below, paste them into the email, then press Send.'));
+  m.append(mk('p', null, `It goes to ${TO}.`));
+  m.classList.add('on'); m.scrollIntoView({ block: 'nearest' });
 };
 $('btnCopy').onclick = async () => toast((await copy(answers())) ? 'Answers copied' : 'Could not copy. Use Download instead.');
 // saving a file goes through the page host; the button only shows when that is available
