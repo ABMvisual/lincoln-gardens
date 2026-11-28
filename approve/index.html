@@ -379,6 +379,11 @@ function render() {
       const did = mk('div', 'did'); did.append(mk('strong', null, (s.didLabel || 'Did you know?'))); did.append(blk(s, 'Did you know', s.did)); card.append(did);
       card.append(mk('p', 'src', 'Source: ' + s.source));
       if (s.checks) card.append(checksBox(s));
+      if (s.ask) {   // only the label card covers this object, so ask for more
+        const box = mk('div', 'checks'); box.append(mk('p', 'h', 'Can you tell us more?'));
+        box.append(mk('p', null, 'These words come only from the label card. If the school has more information about this object, please add it here.'));
+        box.append(textIn(s, 'more', 'Type any more information here (optional)', true)); card.append(box);
+      }
       card.append(verdict(s, card));
     }
     root.append(card);
@@ -414,6 +419,7 @@ function answers() {
     });
     Object.entries(a.edits || {}).forEach(([k, v]) => lines.push(`Change ${k} to:\n   "${v}"`));
     if (a.note) lines.push('Note: ' + a.note.trim());
+    if ((a.texts || {}).more) lines.push('More information: ' + a.texts.more.trim());
     if (needsVerdict(s)) {
       const V = { ok: s.kind === 'colours' ? 'Approved' : 'Looks good', chg: 'Needs changes', out: 'LEAVE THIS OBJECT OUT' }[a.verdict] || 'Not answered yet';
       if (a.verdict === 'ok' && !lines.length) { ok.push(label); return; }
