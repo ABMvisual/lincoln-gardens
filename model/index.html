@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D model · Aboriginal Artefacts in 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Model-only page for objects whose words are not written yet. Same school colours as the explorers. */
+  :root {
+    --black: #0a0b0d; --panel: #121418; --line: #2b3038; --white: #ffffff; --muted: #b4bbc6; --blue: #005baa; --leaf: #67844c;
+    --display: "Quicksand", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--black); color: var(--white); font: 19px/1.5 var(--body); display: flex; flex-direction: column; }
+  button, a { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+  header { display: flex; align-items: center; gap: 14px; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  h1 { font: 700 clamp(20px, 3.4vw, 28px)/1.2 var(--display); margin: 0; flex: 1 1 auto; min-width: 0; text-wrap: balance; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--line); background: #1a1d23; text-decoration: none; cursor: pointer; font-weight: 700; }
+  .btn:hover { border-color: var(--white); }
+  .btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
+  .stage { position: relative; flex: 1 1 auto; min-height: 0; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; pointer-events: none; }
+  .status p { margin: 0; background: rgba(10, 11, 13, .82); padding: 14px 22px; border-radius: 16px; border: 1px solid var(--line); }
+  .bar { height: 8px; width: min(280px, 60vw); background: var(--line); border-radius: 99px; margin: 12px auto 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--leaf); }
+  .hint { position: absolute; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom, 0px)); text-align: center; color: var(--muted); font-size: 16px; pointer-events: none; padding: 0 16px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <a class="btn" href="../index.html" id="back">&larr; Back</a>
+  <h1 id="title">3D model</h1>
+  <button class="btn" id="spin" type="button" aria-pressed="true">Turning</button>
+</header>
+<div class="stage" id="stage">
+  <div class="status" id="status"><div><p id="statusText">Getting the model ready.</p><div class="bar"><i id="fill"></i></div></div></div>
+  <div class="hint" id="hint" hidden>Drag to turn. Pinch or scroll to zoom.</div>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+// which model: model/?m=didgeridoo . Names are the school's own object names.
+const MODELS = {
+  didgeridoo: 'Didgeridoo',
+  figure: 'Wooden Figure',
+  scoop: 'Fish Scoop (Weres)',
+  kanyilpa: 'Container (Kanyilpa)',
+  dish: 'Incised dish',
+  slab: 'Lower Grindstone'
+};
+const $ = id => document.getElementById(id);
+const key = new URLSearchParams(location.search).get('m');
+const name = MODELS[key];
+// models that need turning to stand the right way up (degrees about the z axis)
+const TURN = { figure: -90 };
+if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
+else {
+  $('title').textContent = name; document.title = name + ' · Aboriginal Artefacts in 3D';
+  const stage = $('stage');
+  // The texture is drawn exactly as it was photographed: no added lights, no tone mapping.
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setClearColor(0x0a0b0d);
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotateSpeed = 1.6;
+  const setSpin = on => { controls.autoRotate = on; $('spin').setAttribute('aria-pressed', on); $('spin').textContent = on ? 'Turning' : 'Stopped'; };
+  setSpin(controls.autoRotate);
+  $('spin').onclick = () => setSpin(!controls.autoRotate);
+  renderer.domElement.addEventListener('pointerdown', () => setSpin(false));
+  function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(size).observe(stage); size();
+  new GLTFLoader().load(key + '.glb', g => {
+    const o = new THREE.Group(); o.add(g.scene); g.scene.rotation.z = THREE.MathUtils.degToRad(TURN[key] || 0); scene.add(o); o.updateMatrixWorld(true);
+    o.traverse(m => { if (m.isMesh && m.material.map) { m.material.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.material.toneMapped = false; } });
+    const box = new THREE.Box3().setFromObject(o), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+    o.position.sub(c);
+    const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1 / camera.aspect : 1) * 0.92;
+    camera.position.copy(new THREE.Vector3(0.25, TURN[key] ? 0.12 : 0.45, 0.86).normalize().multiplyScalar(d * (TURN[key] ? 1.25 : 1.08))); camera.near = d / 200; camera.far = d * 10; camera.updateProjectionMatrix();
+    controls.minDistance = r * 0.25; controls.maxDistance = d * 2.5; controls.update();
+    $('status').hidden = true; $('hint').hidden = false; setTimeout(() => { $('hint').hidden = true; }, 6000);
+  }, e => { if (e.total) $('fill').style.width = (100 * e.loaded / e.total) + '%'; },
+  () => { $('statusText').textContent = 'The model could not be loaded. Check the internet connection and try again.'; });
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+}
+</script>
+</body>
+</html>
