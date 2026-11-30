@@ -71,6 +71,8 @@ if (new URLSearchParams(location.search).has('bare')) document.querySelector('he
 const name = MODELS[key];
 // models that need turning to stand the right way up (degrees about the z axis)
 const TURN = { figure: -90 };
+// bowls that load upside down: turn them over so the inside faces up
+const OVER = { kanyilpa: 180, dish: 180 };
 if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
 else {
   $('title').textContent = name; document.title = name + ' · Aboriginal Artefacts in 3D';
@@ -92,7 +94,7 @@ else {
   function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   new ResizeObserver(size).observe(stage); size();
   new GLTFLoader().load(key + '.glb', g => {
-    const o = new THREE.Group(); o.add(g.scene); g.scene.rotation.z = THREE.MathUtils.degToRad(TURN[key] || 0); scene.add(o); o.updateMatrixWorld(true);
+    const o = new THREE.Group(); o.add(g.scene); g.scene.rotation.z = THREE.MathUtils.degToRad(TURN[key] || 0); g.scene.rotation.x = THREE.MathUtils.degToRad(OVER[key] || 0); scene.add(o); o.updateMatrixWorld(true);
     o.traverse(m => { if (m.isMesh && m.material.map) { m.material.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.material.toneMapped = false; } });
     const box = new THREE.Box3().setFromObject(o), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
     o.position.sub(c);
