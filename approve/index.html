@@ -514,6 +514,8 @@ else { $('btnDown').hidden = false; dl = { save: ({ filename, data }) => { const
 $('btnDown').onclick = async () => { if (!dl) return; try { await dl.save({ filename: 'Artefacts in 3D approval.txt', data: answers() }); } catch (e) { toast('The file was not saved'); } };
 
 render(); refresh();
+function goHash(){ const e = location.hash && document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView({ block: 'start' }); }
+setTimeout(goHash, 60); window.addEventListener('hashchange', goHash);
 </script>
 </body>
 </html>
