@@ -138,6 +138,7 @@
   .big:active { transform: translateY(4px); box-shadow: 0 4px 0 #003e74; }
   .big svg { width: 40px; height: 40px; }
   .small-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  a.sm { color: inherit; text-decoration: none; display: inline-block; }
   .sm { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
   .sent-msg { display: none; margin-top: 16px; background: var(--leaf-soft); border-radius: 14px; padding: 14px 18px; }
   .sent-msg.on { display: block; }
@@ -182,10 +183,6 @@
         <div class="step"><b>2</b><p><strong>Answer the questions.</strong> Tap an answer for each one.</p></div>
         <div class="step"><b>3</b><p><strong>Check the words.</strong> For each object, press Looks good or Needs changes. To change wording, press Edit the words and type straight into the text.</p></div>
       </div>
-      <div class="links">
-        <a class="lk1" href="../" target="_blank" rel="noopener">Try the experience</a>
-      </div>
-      <p style="font-size:15px;color:var(--muted);margin:14px 0 0">Capture is complete for all 25 objects and the cultural area. The models are built in batches, so only the axe, kanyilpa, and grindstones are ready to try. Treat those as drafts.</p>
     </section>
     <div id="sections"></div>
 
@@ -200,6 +197,7 @@
         <button class="sm" type="button" id="btnCopy">Copy my answers</button>
         <button class="sm" type="button" id="btnDown">Download my answers</button>
         <button class="sm" type="button" onclick="print()">Print this page</button>
+        <a class="sm" href="../" target="_blank" rel="noopener">Try the experience</a>
       </div>
       <details><summary>See exactly what will be sent</summary><pre id="preview"></pre></details>
     </section>
