@@ -67,6 +67,7 @@ const MODELS = {
 };
 const $ = id => document.getElementById(id);
 const key = new URLSearchParams(location.search).get('m');
+if (new URLSearchParams(location.search).has('bare')) document.querySelector('header').hidden = true;
 const name = MODELS[key];
 // models that need turning to stand the right way up (degrees about the z axis)
 const TURN = { figure: -90 };
