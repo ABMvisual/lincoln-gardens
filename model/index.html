@@ -61,7 +61,7 @@ const MODELS = {
   didgeridoo: 'Didgeridoo',
   figure: 'Wooden Figure',
   scoop: 'Fish Scoop (Weres)',
-  kanyilpa: 'Container (Kanyilpa)',
+  mimpu: 'Container (Mimpu)',
   dish: 'Incised dish',
   slab: 'Lower Grindstone'
 };
@@ -72,7 +72,7 @@ const name = MODELS[key];
 // models that need turning to stand the right way up (degrees about the z axis)
 const TURN = { figure: -90 };
 // bowls that load upside down: turn them over so the inside faces up
-const OVER = { kanyilpa: 180, dish: 180 };
+const OVER = { mimpu: 180, dish: 180 };
 if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
 else {
   $('title').textContent = name; document.title = name + ' · Aboriginal Artefacts in 3D';
