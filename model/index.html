@@ -70,7 +70,9 @@ const key = new URLSearchParams(location.search).get('m');
 if (new URLSearchParams(location.search).has('bare')) document.querySelector('header').hidden = true;
 const name = MODELS[key];
 // models that need turning to stand the right way up (degrees about the z axis)
-const TURN = { figure: -90 };
+const TURN = {};
+// tall standing objects: camera sits lower and a little further back
+const TALL = { figure: 1 };
 // bowls that load upside down: turn them over so the inside faces up
 const OVER = { mimpu: 180, dish: 180 };
 if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
@@ -99,7 +101,7 @@ else {
     const box = new THREE.Box3().setFromObject(o), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
     o.position.sub(c);
     const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1 / camera.aspect : 1) * 0.92;
-    camera.position.copy(new THREE.Vector3(0.25, TURN[key] ? 0.12 : 0.45, 0.86).normalize().multiplyScalar(d * (TURN[key] ? 1.25 : 1.08))); camera.near = d / 200; camera.far = d * 10; camera.updateProjectionMatrix();
+    camera.position.copy(new THREE.Vector3(0.25, TALL[key] ? 0.12 : 0.45, 0.86).normalize().multiplyScalar(d * (TALL[key] ? 1.25 : 1.08))); camera.near = d / 200; camera.far = d * 10; camera.updateProjectionMatrix();
     controls.minDistance = r * 0.25; controls.maxDistance = d * 2.5; controls.update();
     $('status').hidden = true; $('hint').hidden = false; setTimeout(() => { $('hint').hidden = true; }, 6000);
   }, e => { if (e.total) $('fill').style.width = (100 * e.loaded / e.total) + '%'; },
