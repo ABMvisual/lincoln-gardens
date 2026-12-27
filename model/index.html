@@ -139,6 +139,7 @@ else {
     const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1 / camera.aspect : 1) * 0.92;
     camera.position.copy(new THREE.Vector3(0.25, TALL[key] ? 0.12 : 0.45, 0.86).normalize().multiplyScalar(d * (TALL[key] ? 1.25 : 1.08))); camera.near = d / 200; camera.far = d * 10; camera.updateProjectionMatrix();
     controls.minDistance = r * (CLOSE[key] || 0.25); controls.maxDistance = d * 2.5; controls.update();
+    const QP = new URLSearchParams(location.search); if (QP.get('fx')) { const tx = box.min.x - c.x + (box.max.x - box.min.x) * parseFloat(QP.get('fx')); controls.target.set(tx, 0, 0); controls.minDistance = r * 0.005; camera.near = r / 2000; camera.updateProjectionMatrix(); camera.position.set(tx, 0, 0).addScaledVector(new THREE.Vector3(parseFloat(QP.get('dx') || '0'), parseFloat(QP.get('dy') || '1'), parseFloat(QP.get('dz') || '0.001')).normalize(), r * parseFloat(QP.get('fd') || '0.3')); controls.autoRotate = false; controls.update(); }
     $('status').hidden = true; $('hint').hidden = false; setTimeout(() => { $('hint').hidden = true; }, 6000);
   }, e => { if (e.total) $('fill').style.width = (100 * e.loaded / e.total) + '%'; },
   () => { $('statusText').textContent = 'The model could not be loaded. Check the internet connection and try again.'; });
