@@ -108,6 +108,7 @@ const TURN = {};
 const TALL = { figure: 1 };
 // bowls that load upside down: turn them over so the inside faces up
 const OVER = { mimpu: 180, dish: 180 };
+const CLOSE = { spear06joinv3: 0.03 };
 if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
 else {
   $('title').textContent = name; document.title = name + ' · Aboriginal Artefacts in 3D';
@@ -135,7 +136,7 @@ else {
     o.position.sub(c);
     const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1 / camera.aspect : 1) * 0.92;
     camera.position.copy(new THREE.Vector3(0.25, TALL[key] ? 0.12 : 0.45, 0.86).normalize().multiplyScalar(d * (TALL[key] ? 1.25 : 1.08))); camera.near = d / 200; camera.far = d * 10; camera.updateProjectionMatrix();
-    controls.minDistance = r * 0.25; controls.maxDistance = d * 2.5; controls.update();
+    controls.minDistance = r * (CLOSE[key] || 0.25); controls.maxDistance = d * 2.5; controls.update();
     $('status').hidden = true; $('hint').hidden = false; setTimeout(() => { $('hint').hidden = true; }, 6000);
   }, e => { if (e.total) $('fill').style.width = (100 * e.loaded / e.total) + '%'; },
   () => { $('statusText').textContent = 'The model could not be loaded. Check the internet connection and try again.'; });
