@@ -91,6 +91,7 @@ const MODELS = {
   shielddraftv22: 'Long shield, Metashape texture at full sharpness with the bands levelled',
   spear06joinv5: 'Painted spear join test 5, aligned on the head (colour is not the final texture)',
   spear06metashape3dec: 'Painted spear, Metashape both sides in one chunk with masks, built 3 December',
+  spear06stitch3: 'Painted spear, two sides stitched, texture from the photos (check 3)',
   returningdraft: 'Returning boomerang, two halves joined (draft for checking)',
   barkdraft2: 'Bark container, two Polycam sides joined (draft for checking)',
   barkdraft3: 'Bark container, dark band under the rim fixed (draft for checking)',
@@ -109,7 +110,7 @@ const TURN = {};
 const TALL = { figure: 1 };
 // bowls that load upside down: turn them over so the inside faces up
 const OVER = { mimpu: 180, dish: 180 };
-const CLOSE = { spear06joinv5: 0.03, spear06metashape3dec: 0.03 };
+const CLOSE = { spear06joinv5: 0.03, spear06metashape3dec: 0.03, spear06stitch3: 0.03 };
 if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
 else {
   $('title').textContent = name; document.title = name + ' · Aboriginal Artefacts in 3D';
