@@ -107,6 +107,14 @@ const MODELS = {
   spear16join9: 'Hafted spear, Polycam sides joined (check 9)',
   spear16join10: 'Hafted spear, Polycam sides joined (check 10)',
   spear16join11: 'Hafted spear, Polycam sides joined (check 11)',
+  spear07join3: 'Plain spear, joined (check 3)',
+  spear07join4: 'Plain spear, joined (check 4)',
+  spear06polycam: 'Painted spear, Polycam model cut out',
+  spear06polycamB: 'Painted spear, Polycam side B cut out',
+  spear06polyjoin1: 'Painted spear, Polycam sides joined (check 1)',
+  spear16join12: 'Hafted spear, Polycam sides joined (check 12)',
+  spear16join13: 'Hafted spear, Polycam sides joined (check 13)',
+  spear16join14: 'Hafted spear, Polycam sides joined (check 14)',
   spear16stitch4: 'Hafted spear, heads lined up on their rims, clean round shaft (check 4)',
   spear06clean2: 'Painted spear, head rebuilt as one clean surface, round shaft and tip (check 11)',
   returningdraft: 'Returning boomerang, two halves joined (draft for checking)',
@@ -127,7 +135,7 @@ const TURN = {};
 const TALL = { figure: 1 };
 // bowls that load upside down: turn them over so the inside faces up
 const OVER = { mimpu: 180, dish: 180 };
-const CLOSE = { spear06metashape3dec: 0.03, spear06stitch10: 0.03, spear06clean2: 0.03, spear16stitch4: 0.03, spear07polycamA: 0.03, spear07polycamB: 0.03, spear07join1: 0.03, spear07join2: 0.03, check23dish: 0.05, check23boomerang: 0.05, check23sticks: 0.05, check23fishtrap: 0.05, spear16join6: 0.03, spear16join7: 0.03, spear16join8: 0.03, spear16join9: 0.03, spear16join10: 0.03, spear16join11: 0.03, spear16polycamA: 0.03, spear16metashape23dec: 0.03 };
+const CLOSE = { spear06metashape3dec: 0.03, spear06stitch10: 0.03, spear06clean2: 0.03, spear16stitch4: 0.03, spear07join3: 0.03, spear07join4: 0.03, spear06polycam: 0.03, spear06polycamB: 0.03, spear06polyjoin1: 0.03, spear16join12: 0.03, spear16join13: 0.03, spear16join14: 0.03, spear07polycamA: 0.03, spear07polycamB: 0.03, spear07join1: 0.03, spear07join2: 0.03, check23dish: 0.05, check23boomerang: 0.05, check23sticks: 0.05, check23fishtrap: 0.05, spear16join6: 0.03, spear16join7: 0.03, spear16join8: 0.03, spear16join9: 0.03, spear16join10: 0.03, spear16join11: 0.03, spear16polycamA: 0.03, spear16metashape23dec: 0.03 };
 if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
 else {
   $('title').textContent = name; document.title = name + ' · Aboriginal Artefacts in 3D';
