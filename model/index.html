@@ -43,7 +43,7 @@
 </header>
 <div class="stage" id="stage">
   <div class="status" id="status"><div><p id="statusText">Getting the model ready.</p><div class="bar"><i id="fill"></i></div></div></div>
-  <div class="hint" id="hint" hidden>Drag to turn. Pinch or scroll to zoom.</div>
+  <div class="hint" id="hint" hidden>Drag to turn any way. Pinch or scroll to zoom. Two fingers or right-drag to slide.</div>
 </div>
 <script type="importmap">
 { "imports": {
@@ -53,7 +53,7 @@
 </script>
 <script type="module">
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // which model: model/?m=didgeridoo . Names are the school's own object names.
@@ -148,27 +148,46 @@ else {
   stage.prepend(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotateSpeed = 1.6;
-  const setSpin = on => { controls.autoRotate = on; $('spin').setAttribute('aria-pressed', on); $('spin').textContent = on ? 'Turning' : 'Stopped'; };
-  setSpin(controls.autoRotate);
-  $('spin').onclick = () => setSpin(!controls.autoRotate);
-  renderer.domElement.addEventListener('pointerdown', () => setSpin(false));
-  function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  // Free turning in every direction, always about the point in the middle of the screen.
+  const controls = new TrackballControls(camera, renderer.domElement);
+  controls.rotateSpeed = 3.2; controls.zoomSpeed = 1.1; controls.panSpeed = 0.9; controls.staticMoving = false; controls.dynamicDampingFactor = 0.18;
+  let spinning = !matchMedia('(prefers-reduced-motion: reduce)').matches, model = null;
+  const setSpin = on => { spinning = on; $('spin').setAttribute('aria-pressed', on); $('spin').textContent = on ? 'Turning' : 'Stopped'; };
+  setSpin(spinning);
+  $('spin').onclick = () => setSpin(!spinning);
+  const ray = new THREE.Raycaster(), fwd = new THREE.Vector3();
+  // Before each drag, put the turning point on the surface that sits at the middle of the screen (the view itself does not move).
+  function recentre() {
+    if (!model) return;
+    const tries = [[0, 0]]; for (let i = 0; i < 8; i++) tries.push([0.12 * Math.cos(i * Math.PI / 4), 0.12 * Math.sin(i * Math.PI / 4)]);
+    camera.getWorldDirection(fwd);
+    for (const [x, y] of tries) {
+      ray.setFromCamera(new THREE.Vector2(x, y), camera); const hit = ray.intersectObject(model, true)[0];
+      if (hit) { const depth = hit.point.clone().sub(camera.position).dot(fwd); if (depth > camera.near) { controls.target.copy(camera.position).addScaledVector(fwd, depth); } return; }
+    }
+  }
+  renderer.domElement.addEventListener('pointerdown', () => { setSpin(false); recentre(); }, true);
+  renderer.domElement.addEventListener('wheel', () => { setSpin(false); }, { passive: true, capture: true });
+  function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); controls.handleResize(); }
   new ResizeObserver(size).observe(stage); size();
   new GLTFLoader().load(key + '.glb', g => {
-    const o = new THREE.Group(); o.add(g.scene); g.scene.rotation.z = THREE.MathUtils.degToRad(TURN[key] || 0); g.scene.rotation.x = THREE.MathUtils.degToRad(OVER[key] || 0); scene.add(o); o.updateMatrixWorld(true);
+    const o = new THREE.Group(); o.add(g.scene); g.scene.rotation.z = THREE.MathUtils.degToRad(TURN[key] || 0); g.scene.rotation.x = THREE.MathUtils.degToRad(OVER[key] || 0); scene.add(o); o.updateMatrixWorld(true); model = o;
     o.traverse(m => { if (m.isMesh && m.material.map) { m.material.map.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.material.toneMapped = false; } });
     const box = new THREE.Box3().setFromObject(o), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
     o.position.sub(c);
     const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1 / camera.aspect : 1) * 0.92;
     camera.position.copy(new THREE.Vector3(0.25, TALL[key] ? 0.12 : 0.45, 0.86).normalize().multiplyScalar(d * (TALL[key] ? 1.25 : 1.08))); camera.near = d / 200; camera.far = d * 10; camera.updateProjectionMatrix();
-    controls.minDistance = r * (CLOSE[key] || 0.25); controls.maxDistance = d * 2.5; controls.update();
-    const QP = new URLSearchParams(location.search); if (QP.get('fx')) { const tx = box.min.x - c.x + (box.max.x - box.min.x) * parseFloat(QP.get('fx')); controls.target.set(tx, 0, 0); controls.minDistance = r * 0.005; camera.near = r / 2000; camera.updateProjectionMatrix(); camera.position.set(tx, 0, 0).addScaledVector(new THREE.Vector3(parseFloat(QP.get('dx') || '0'), parseFloat(QP.get('dy') || '1'), parseFloat(QP.get('dz') || '0.001')).normalize(), r * parseFloat(QP.get('fd') || '0.3')); controls.autoRotate = false; controls.update(); }
+    controls.minDistance = r * 0.004; controls.maxDistance = d * 2.5; camera.near = r / 2000; camera.far = d * 10; camera.updateProjectionMatrix(); controls.update();
+    const QP = new URLSearchParams(location.search); if (QP.get('fx')) { const tx = box.min.x - c.x + (box.max.x - box.min.x) * parseFloat(QP.get('fx')); controls.target.set(tx, 0, 0); controls.minDistance = r * 0.005; camera.near = r / 2000; camera.updateProjectionMatrix(); camera.position.set(tx, 0, 0).addScaledVector(new THREE.Vector3(parseFloat(QP.get('dx') || '0'), parseFloat(QP.get('dy') || '1'), parseFloat(QP.get('dz') || '0.001')).normalize(), r * parseFloat(QP.get('fd') || '0.3')); { const vd = camera.position.clone().sub(controls.target).normalize(), up = new THREE.Vector3(0, 1, 0); up.addScaledVector(vd, -up.dot(vd)); if (up.length() < 0.05) { up.set(0, 0, -1); up.addScaledVector(vd, -up.dot(vd)); } camera.up.copy(up.normalize()); } setSpin(false); controls.update(); }
     $('status').hidden = true; $('hint').hidden = false; setTimeout(() => { $('hint').hidden = true; }, 6000);
   }, e => { if (e.total) $('fill').style.width = (100 * e.loaded / e.total) + '%'; },
   () => { $('statusText').textContent = 'The model could not be loaded. Check the internet connection and try again.'; });
-  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  let last = performance.now(); const spinQ = new THREE.Quaternion(), eye = new THREE.Vector3();
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (spinning) { spinQ.setFromAxisAngle(camera.up.clone().normalize(), dt * 0.17); eye.copy(camera.position).sub(controls.target).applyQuaternion(spinQ); camera.position.copy(controls.target).add(eye); }
+    controls.update(); renderer.render(scene, camera);
+  });
 }
 </script>
 </body>
