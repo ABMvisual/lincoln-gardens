@@ -170,6 +170,7 @@ const MODELS = {
   boom25join5: 'Plain boomerang, half and half with glare removed from the inked face (check 5)',
   pipejoin2: 'Pipe, both sides joined, black evened (check 2)',
   spear06new1: 'Painted spear, rebuilt from the two scans only (new check 1)',
+  spear06new2: 'Painted spear, head cleaned up, handle from check 10 (new check 2)',
   miru10join1: 'Spear thrower (Miru), joined (check 1)',
   miru10polyA: 'Spear thrower (Miru), Polycam side A as built',
   miru10polyB: 'Spear thrower (Miru), Polycam side B as built',
@@ -185,7 +186,7 @@ const TURN = {};
 const TALL = { figure: 1 };
 // bowls that load upside down: turn them over so the inside faces up
 const OVER = { mimpu: 180, dish: 180 };
-const CLOSE = { spear06new1: 0.03, spear06metashape3dec: 0.03, spear06stitch10: 0.03, spear06clean2: 0.03, spear16stitch4: 0.03, spear07join3: 0.03, spear07join4: 0.03, spear06polycam: 0.03, spear06polycamB: 0.03, spear06polyjoin1: 0.03, spear16join12: 0.03, spear16join13: 0.03, spear16join14: 0.03, spear07polycamA: 0.03, spear07polycamB: 0.03, spear07join1: 0.03, spear07join2: 0.03, check23dish: 0.05, check23boomerang: 0.05, check23sticks: 0.05, check23fishtrap: 0.05, spear16join6: 0.03, spear16join7: 0.03, spear16join8: 0.03, spear16join9: 0.03, spear16join10: 0.03, spear16join11: 0.03, spear16polycamA: 0.03, spear16metashape23dec: 0.03 };
+const CLOSE = { spear06new2: 0.03, spear06new1: 0.03, spear06metashape3dec: 0.03, spear06stitch10: 0.03, spear06clean2: 0.03, spear16stitch4: 0.03, spear07join3: 0.03, spear07join4: 0.03, spear06polycam: 0.03, spear06polycamB: 0.03, spear06polyjoin1: 0.03, spear16join12: 0.03, spear16join13: 0.03, spear16join14: 0.03, spear07polycamA: 0.03, spear07polycamB: 0.03, spear07join1: 0.03, spear07join2: 0.03, check23dish: 0.05, check23boomerang: 0.05, check23sticks: 0.05, check23fishtrap: 0.05, spear16join6: 0.03, spear16join7: 0.03, spear16join8: 0.03, spear16join9: 0.03, spear16join10: 0.03, spear16join11: 0.03, spear16polycamA: 0.03, spear16metashape23dec: 0.03 };
 if (!name) { $('statusText').textContent = 'That model was not found.'; document.querySelector('.bar').hidden = true; $('spin').hidden = true; }
 else {
   $('title').textContent = name; document.title = name + ' · Aboriginal Artefacts in 3D';
